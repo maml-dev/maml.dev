@@ -14,7 +14,7 @@
     "dev": "vitepress dev",
     "build": "vitepress build",
     "preview": "vitepress preview",
-    "deploy": "npm run build && rsync -azP --delete .vitepress/dist/ medv.io:~/maml.dev/"
+    "deploy": "npm run build && rsync -rtz --delete .vitepress/dist/ medv.io:/srv/sites/maml.dev/public/ && ssh medv.io chmod -R u=rwX,go=rX /srv/sites/maml.dev/public"
   },
   "dependencies": {
     "@codemirror/lang-json": "^6.0.2",
